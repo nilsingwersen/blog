@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import TechStack from "../components/TechStack.astro";
 import { Image } from "astro:assets";
 import Portrait from "../assets/nils-ingwersen.jpg";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
@@ -99,6 +100,21 @@ const projects = [
           grid-template-columns: 1fr;
         }
       }
+      /* The falling logos (see TechStack.astro) need landing space above the footer
+         and must not cause sideways scrolling when they are thrown against the edge */
+      body {
+        overflow-x: clip;
+      }
+      @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        main {
+          padding-bottom: 12em;
+        }
+      }
+      @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 1100px) {
+        main {
+          padding-bottom: 18em;
+        }
+      }
     </style>
   </head>
   <body>
@@ -130,6 +146,8 @@ const projects = [
         <a class="button" href="https://www.linkedin.com/in/nilsingwersen" target="_blank" rel="noopener">LinkedIn</a>
         <a class="button" href="https://github.com/nilsingwersen" target="_blank" rel="noopener">GitHub</a>
       </div>
+
+      <TechStack />
 
       <section class="section">
         <h2 class="section-title">What I Do</h2>
